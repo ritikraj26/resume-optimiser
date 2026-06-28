@@ -1,0 +1,17 @@
+# Render Blueprint: deploys the FastAPI backend as a Docker web service.
+# See https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: resume-optimiser-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-1.5-flash
+      - key: ALLOWED_ORIGINS
+        sync: false

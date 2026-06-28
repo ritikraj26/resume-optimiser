@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @page {
+    size: Letter;
+    margin: 1.6cm 1.8cm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #1f2933;
+    font-size: 10.5px;
+    line-height: 1.4;
+    margin: 0;
+  }
+  a { color: #2563eb; text-decoration: none; }
+
+  header { border-bottom: 2px solid #2563eb; padding-bottom: 8px; margin-bottom: 12px; }
+  h1 { font-size: 22px; margin: 0 0 2px; letter-spacing: 0.4px; }
+  .role { font-size: 12px; color: #52606d; margin: 0 0 6px; font-weight: 600; }
+  .contact { font-size: 9.5px; color: #3e4c59; }
+  .contact span { margin-right: 10px; white-space: nowrap; }
+
+  section { margin-bottom: 12px; }
+  h2 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #2563eb;
+    border-bottom: 1px solid #cbd2d9;
+    padding-bottom: 2px;
+    margin: 0 0 6px;
+  }
+
+  .summary { margin: 0; }
+
+  .item { margin-bottom: 8px; }
+  .item-head { display: flex; justify-content: space-between; }
+  .item-title { font-weight: 700; }
+  .item-sub { color: #52606d; font-style: italic; }
+  .item-dates { color: #616e7c; font-size: 9.5px; white-space: nowrap; }
+
+  ul { margin: 3px 0 0; padding-left: 16px; }
+  li { margin-bottom: 2px; }
+
+  .skills-list { margin: 0; }
+  .skill {
+    display: inline-block;
+    background: #eef2ff;
+    color: #3730a3;
+    border-radius: 3px;
+    padding: 1px 6px;
+    margin: 0 4px 4px 0;
+    font-size: 9.5px;
+  }
+
+  .tech { color: #616e7c; font-size: 9.5px; }
+  .certs { margin: 0; padding-left: 16px; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>{{ r.name }}</h1>
+    {% if r.title %}<p class="role">{{ r.title }}</p>{% endif %}
+    <div class="contact">
+      {% if r.contact.email %}<span>{{ r.contact.email }}</span>{% endif %}
+      {% if r.contact.phone %}<span>{{ r.contact.phone }}</span>{% endif %}
+      {% if r.contact.location %}<span>{{ r.contact.location }}</span>{% endif %}
+      {% if r.contact.linkedin %}<span><a href="{{ r.contact.linkedin }}">{{ r.contact.linkedin }}</a></span>{% endif %}
+      {% if r.contact.github %}<span><a href="{{ r.contact.github }}">{{ r.contact.github }}</a></span>{% endif %}
+      {% if r.contact.website %}<span><a href="{{ r.contact.website }}">{{ r.contact.website }}</a></span>{% endif %}
+    </div>
+  </header>
+
+  {% if r.summary %}
+  <section>
+    <h2>Summary</h2>
+    <p class="summary">{{ r.summary }}</p>
+  </section>
+  {% endif %}
+
+  {% if r.skills %}
+  <section>
+    <h2>Skills</h2>
+    <p class="skills-list">
+      {% for s in r.skills %}<span class="skill">{{ s }}</span>{% endfor %}
+    </p>
+  </section>
+  {% endif %}
+
+  {% if r.experience %}
+  <section>
+    <h2>Experience</h2>
+    {% for e in r.experience %}
+    <div class="item">
+      <div class="item-head">
+        <span><span class="item-title">{{ e.title }}</span>{% if e.company %} &mdash; <span class="item-sub">{{ e.company }}{% if e.location %}, {{ e.location }}{% endif %}</span>{% endif %}</span>
+        <span class="item-dates">{{ e.start_date }}{% if e.end_date %} &ndash; {{ e.end_date }}{% endif %}</span>
+      </div>
+      {% if e.bullets %}
+      <ul>
+        {% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if r.projects %}
+  <section>
+    <h2>Projects</h2>
+    {% for p in r.projects %}
+    <div class="item">
+      <div class="item-head">
+        <span><span class="item-title">{{ p.name }}</span>{% if p.link %} &mdash; <a href="{{ p.link }}">{{ p.link }}</a>{% endif %}</span>
+      </div>
+      {% if p.description %}<div>{{ p.description }}</div>{% endif %}
+      {% if p.tech %}<div class="tech">Tech: {{ p.tech | join(', ') }}</div>{% endif %}
+      {% if p.bullets %}
+      <ul>
+        {% for b in p.bullets %}<li>{{ b }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if r.education %}
+  <section>
+    <h2>Education</h2>
+    {% for ed in r.education %}
+    <div class="item">
+      <div class="item-head">
+        <span><span class="item-title">{{ ed.degree }}</span>{% if ed.institution %} &mdash; <span class="item-sub">{{ ed.institution }}{% if ed.location %}, {{ ed.location }}{% endif %}</span>{% endif %}</span>
+        <span class="item-dates">{{ ed.start_date }}{% if ed.end_date %} &ndash; {{ ed.end_date }}{% endif %}</span>
+      </div>
+      {% if ed.details %}<div>{{ ed.details }}</div>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if r.certifications %}
+  <section>
+    <h2>Certifications</h2>
+    <ul class="certs">
+      {% for c in r.certifications %}<li>{{ c }}</li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</body>
+</html>
